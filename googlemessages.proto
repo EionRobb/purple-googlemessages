@@ -1,0 +1,129 @@
+syntax = "proto2";
+package googlemessages;
+
+option go_package = "../gmproto";
+
+// Simplified protobuf definitions for Google Messages plugin
+// Based on the full definitions from gmessages-0.6.3
+
+message Contact {
+    optional string participantID = 1;
+    optional string name = 2;
+    optional ContactNumber number = 3;
+    optional string avatarHexColor = 7;
+    optional bool unknownBool = 10;
+    optional string contactID = 11;
+}
+
+message ContactNumber {
+    optional int32 mysteriousInt = 1;
+    optional string number = 2;
+    optional string number2 = 3;
+    optional string formattedNumber = 4;
+}
+
+message Message {
+    optional string messageID = 1;
+    optional MsgType msgType = 3;
+    optional MessageStatus messageStatus = 4;
+    optional int64 timestamp = 5;
+    optional string conversationID = 7;
+    optional string participantID = 9;
+    repeated MessageInfo messageInfo = 10;
+    optional int64 type = 11;
+    optional string tmpID = 12;
+    optional string subject = 14;
+}
+
+enum MsgType {
+    UNKNOWN_MSG_TYPE = 0;
+    SMS = 1;
+    MMS = 2;
+    RCS = 3;
+}
+
+enum MessageStatus {
+    UNKNOWN_STATUS = 0;
+    OUTGOING_COMPLETE = 1;
+    OUTGOING_DELIVERED = 2;
+    OUTGOING_DISPLAYED = 3;
+    INCOMING = 4;
+}
+
+message MessageInfo {
+    oneof data {
+        MessageContent messageContent = 1;
+    }
+}
+
+message MessageContent {
+    optional string content = 1;
+}
+
+message Conversation {
+    optional string conversationID = 1;
+    optional string name = 2;
+    repeated Participant participants = 3;
+    optional int64 lastMessageTimestamp = 4;
+    optional bool isGroupConversation = 5;
+}
+
+message Participant {
+    optional string participantID = 1;
+    optional string name = 2;
+    optional string avatarHexColor = 3;
+}
+
+message SendMessageRequest {
+    optional string conversationID = 2;
+    optional MessagePayload messagePayload = 3;
+    optional string tmpID = 5;
+}
+
+message MessagePayload {
+    optional string tmpID = 1;
+    optional MessagePayloadContent messagePayloadContent = 6;
+    optional string conversationID = 7;
+    optional string participantID = 9;
+    repeated MessageInfo messageInfo = 10;
+}
+
+message MessagePayloadContent {
+    optional MessageContent messageContent = 1;
+}
+
+message SendMessageResponse {
+    enum Status {
+        UNKNOWN = 0;
+        SUCCESS = 1;
+        FAILURE = 2;
+    }
+    optional Status status = 3;
+}
+
+message ListContactsRequest {
+    optional int32 i1 = 5; // = 1
+    optional int32 i2 = 6; // = 350
+    optional int32 i3 = 7; // = 50
+}
+
+message ListContactsResponse {
+    repeated Contact contacts = 2;
+}
+
+message ListConversationsRequest {
+    optional int64 count = 2;
+}
+
+message ListConversationsResponse {
+    repeated Conversation conversations = 2;
+}
+
+message ReceiveMessagesRequest {
+    optional AuthMessage auth = 1;
+}
+
+message AuthMessage {
+    optional string requestID = 1;
+    optional string tachyonAuthToken = 2;
+}
